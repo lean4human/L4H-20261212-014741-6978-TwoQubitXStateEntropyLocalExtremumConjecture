@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate definitions apply at both zero and one. The separate interior domain in the conclusion excludes these points from the count.",
+      "clause": "parameters-and-domain",
+      "conclusion": "The following definitions and the final conjunction are evaluated for the same tuple throughout. Either entropy can have its own interior extremum point.",
+      "definitions": "The real parameter tuple has the five components used in the appendix equations. The measurement coordinate is a real variable common to both entropy functions.",
+      "dependencies": "The binder uses Mathlib real numbers and the surrounding target later expresses the interval with closed and open interval sets.",
+      "hypotheses": "For each parameter tuple the target imposes the six nonnegativity tests later in the expression. The appendix supplies the five-parameter domain through these Shannon arguments.",
+      "nonvacuity": "The fixed dossier records that setting the parameters to zero is admissible. Each binary weight is then one half and each quaternary weight is one quarter.",
+      "quantifiers": "The Lean binder ranges over every tuple of five real parameters. The subsequent admissibility clause quantifies over all measurement coordinates in the closed unit interval.",
+      "scope_and_credit": "The parameter and measurement domains come from the first paragraph of the appendix formulas on page twenty-one of Yurischev’s third arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an endpoint the same formulas apply. At coordinate one the common quadratic term vanishes, and a zero radicand gives two equal weights in its pair.",
+      "clause": "radicands-and-shannon-weights",
+      "conclusion": "The six displayed weights provide precisely the binary arguments and the quaternary arguments shared by the two appendix expressions.",
+      "definitions": "The coefficient adds the absolute values of the sum and difference of the third and fourth parameters and divides by four. The first radicand uses the plus sign with the fifth parameter and the second uses the minus sign. Both add four times the square of the coefficient times one minus the square of the coordinate. The two binary weights use opposite signs for the second parameter and denominator two. The first square root belongs to the first quaternary pair and the second to the second pair. Each pair has one positive and one negative root term and uses denominator four.",
+      "dependencies": "The formulas use the real square root and absolute value from Mathlib, with real division by two and four and ordinary real squares.",
+      "hypotheses": "Within the closed unit interval the common term in the radicands is nonnegative, as are the squares. The target tests the resulting Shannon weights individually for nonnegativity.",
+      "nonvacuity": "The tuple with all five parameters zero has both radicands zero and both groups have positive weights throughout the domain.",
+      "quantifiers": "The auxiliary coefficient is fixed once per real parameter tuple. The two radicands and all six weights are functions of the common real measurement coordinate.",
+      "scope_and_credit": "The auxiliary coefficient, radicands and ordered Shannon arguments are from the first two numbered appendix equations and the definitions immediately below them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The antecedent includes the endpoints and admits zero components. The zero-term convention gives well-defined entropy values on the boundary of either simplex.",
+      "clause": "admissibility-and-normalization",
+      "conclusion": "The implication restricts the universal count assertion to admissible parameter tuples and applies both count tests to each such tuple.",
+      "definitions": "The first quaternary pair sums to the first binary weight and the second pair sums to the second binary weight. Adding the binary weights gives one, and thus each group has the required normalization.",
+      "dependencies": "The condition uses Mathlib closed interval membership and real order. The normalization identities use only the displayed weight formulas.",
+      "hypotheses": "The six inequalities have the weak sign and encode all argument nonnegativity from the conjecture. The normalization conditions in the Shannon definitions follow by cancellation.",
+      "nonvacuity": "The zero tuple gives positive Shannon weights everywhere and satisfies both normalizations throughout the closed interval.",
+      "quantifiers": "The antecedent requires all six inequalities for every coordinate of the closed unit interval, before either local extremum bound is asserted.",
+      "scope_and_credit": "The nonnegativity clause is explicit in Yurischev’s conjecture on page twenty-two, and the two normalization conditions accompany the Shannon definitions on page twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the negative product is zero in Mathlib, which implements the continuous zero-term convention. A weight of one contributes zero as well.",
+      "clause": "entropy-in-bits",
+      "conclusion": "The binary and quaternary expressions use a common entropy convention, so the subtraction in the conditional entropy is in the same units.",
+      "definitions": "The term is the negative product of the weight with its natural logarithm divided by the natural logarithm of two. Summing those terms gives the base-two Shannon formulas in the manuscript.",
+      "dependencies": "Mathlib supplies Real.negMulLog and Real.log. The target writes both finite sums with explicit additions.",
+      "hypotheses": "The weights are nonnegative and sum to one within each vector. Division by the positive logarithm of two changes the entropy unit to bits.",
+      "nonvacuity": "With all parameters zero the normalized vectors are uniform on two and four entries. The resulting entropies are one and two bits respectively.",
+      "quantifiers": "One real entropy term is used for each component of either weight vector. The two component counts in the source are two and four.",
+      "scope_and_credit": "Yurischev specifies binary and quaternary Shannon entropy on appendix pages twenty-one and twenty-two. The draft normalizes both to bits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entropy formulas extend to all admissible endpoint weights by the zero-term convention. The local comparisons only use arguments in the open interval.",
+      "clause": "two-entropy-functions",
+      "conclusion": "The first appendix equation gives the conditional entropy and the second gives the entropy after measurement. Each function reaches its own at-most-one test.",
+      "definitions": "The entropy after measurement is the sum of the four quaternary entropy terms. The conditional entropy subtracts the sum of the two binary entropy terms from the entropy after measurement.",
+      "dependencies": "Both definitions reuse the real entropy term and the six locally defined functions that produce the Shannon weights.",
+      "hypotheses": "The coordinate lies in the closed interval when checking that the arguments of the entropy sums are admissible. Each binary or quaternary vector has unit total mass by its formulas.",
+      "nonvacuity": "For a zero tuple the two entropy functions are defined and constant, at one bit for conditional entropy and two bits for the entropy after measurement.",
+      "quantifiers": "Both entropy functions use the same five parameters and the same coordinate variable. Each function is then tested separately in the concluding conjunction.",
+      "scope_and_credit": "This is the pair of functions Yurischev defines in the appendix on page twenty-one and jointly names in the conjecture on page twenty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius is positive and comparisons are non-strict in value. Flat points can qualify, while endpoints are outside the counting domain.",
+      "clause": "local-extremum-definition",
+      "conclusion": "The disjunction registers a local minimum or a local maximum as one predicate on points, including a point that satisfies both comparisons.",
+      "definitions": "A local minimum has the candidate value less than or equal to nearby values. A local maximum reverses that inequality. The absolute distance is strictly smaller than the chosen radius.",
+      "dependencies": "The neighbourhood predicate uses real absolute value, order and open interval membership. A radius may depend on the candidate point and on the entropy function.",
+      "hypotheses": "The counting predicate supplies interior membership for the candidate point. The two neighbourhood branches both compare against points inside the open unit interval.",
+      "nonvacuity": "Every point of the open interval qualifies for a constant function. Such functions occur at admissible tuples documented in the dossier.",
+      "quantifiers": "For a candidate point there must exist a positive radius. For at least one comparison direction, the comparison applies to every point of the open interval within that radius.",
+      "scope_and_credit": "Yurischev says local extremum, minimum or maximum, in the appendix. The frozen draft supplies the non-strict definition. The introduction mentions constant conditional entropy as an exception within its bifurcation argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count can be zero, and a point qualifying for both extremum types is counted once. An extremum at either endpoint is outside the assertion.",
+      "clause": "count-and-direction",
+      "conclusion": "The target asserts the positive conjunction. Proving or refuting that proposition answers the source request. A counterexample to either count clause falsifies the conjunction.",
+      "definitions": "The at-most-one predicate reduces the count bound to equality of any two local extremum points. The neighbourhood predicate accepts either type of extremum.",
+      "dependencies": "The conjunction depends on both entropy functions and the at-most-one predicate, whose equality test uses the common local extremum definition.",
+      "hypotheses": "The same six nonnegativity tests apply to the tuple before the bound, and both points tested in the uniqueness predicate must be interior.",
+      "nonvacuity": "The dossier supplies admissible constant examples, so the hypothesis is inhabited and the conclusion is a substantive restriction. The predicate also handles functions with no interior extremum.",
+      "quantifiers": "For each admissible real tuple and for each of the two specified functions, any two candidate points of the open unit interval are subject to the same uniqueness condition.",
+      "scope_and_credit": "The complete wording after Figure Fifteen on page twenty-two names both entropy functions. Trureturing’s cited formal refutation concerns conditional entropy weak unimodality. Its dossier provides a written counterexample directly for the non-strict count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "254f0b0f789ad70f8ac258a0517c58a63b788ce0e35b9bcd4f142a52d90a4fc7",
+  "repository": "lean4human/L4H-20261212-014741-6978-TwoQubitXStateEntropyLocalExtremumConjecture",
+  "reviewer_operation": "site-review-rZ5RlUniBgFUjsCHr3wHp3w3-AcsfvYETnMufejlfXA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The appendix introduces both real functions on the closed unit interval and specifies their Shannon arguments and normalization in its first two numbered equations. The conjecture after Figure Fifteen quantifies over all admissible real tuples and counts interior local minima and maxima for each function. The frozen manuscript and Lean target retain the two functions, all six weights and their pointwise nonnegativity, and the open interval count of one. The appendix leaves the strictness of extrema implicit. The manuscript gives a non-strict neighbourhood definition and applies it consistently. The reference to the constant case on page three qualifies the introduction’s bifurcation argument. The weak monotonicity definition on page twenty and the independent regional classification question in the conclusion have their own scope.",
+  "source_digest": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154",
+  "target_id": "proposition"
+}
