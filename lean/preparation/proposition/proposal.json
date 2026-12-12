@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_1,p_2,p_3,p_4,p_5\\in\\mathbb{R}$ and define the following quantities for $x\\in[0,1]$.",
+      "id": "parameters-and-domain",
+      "lean_fragment": "  ∀ p₁ p₂ p₃ p₄ p₅ : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nw &= \\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x) &= (p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x) &= (p_1-p_5x)^2+4w^2(1-x^2),\\\\\nt_1(x) &= \\frac{1+p_2x}{2}, & t_2(x) &= \\frac{1-p_2x}{2},\\\\\nq_1(x) &= \\frac{1+p_2x+\\sqrt{r_1(x)}}{4}, &\nq_2(x) &= \\frac{1+p_2x-\\sqrt{r_1(x)}}{4},\\\\\nq_3(x) &= \\frac{1-p_2x+\\sqrt{r_2(x)}}{4}, &\nq_4(x) &= \\frac{1-p_2x-\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$",
+      "id": "radicands-and-shannon-weights",
+      "lean_fragment": "    let w : ℝ := (|p₃ + p₄| + |p₃ - p₄|) / 4\n    let r₁ (x : ℝ) : ℝ := (p₁ + p₅ * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let r₂ (x : ℝ) : ℝ := (p₁ - p₅ * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let t₁ (x : ℝ) : ℝ := (1 + p₂ * x) / 2\n    let t₂ (x : ℝ) : ℝ := (1 - p₂ * x) / 2\n    let q₁ (x : ℝ) : ℝ := (1 + p₂ * x + Real.sqrt (r₁ x)) / 4\n    let q₂ (x : ℝ) : ℝ := (1 + p₂ * x - Real.sqrt (r₁ x)) / 4\n    let q₃ (x : ℝ) : ℝ := (1 - p₂ * x + Real.sqrt (r₂ x)) / 4\n    let q₄ (x : ℝ) : ℝ := (1 - p₂ * x - Real.sqrt (r₂ x)) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $t_1(x),t_2(x),q_1(x),q_2(x),q_3(x),q_4(x)$ are all nonnegative for every $x\\in[0,1]$. The two weights $t_i(x)$ sum to one, and the four weights $q_i(x)$ also sum to one. Use Shannon entropy in bits, $h_n(a_1,\\ldots,a_n)=-\\sum_{i=1}^{n}a_i\\log_2 a_i$ for $n=2,4$, with $0\\log_2 0=0$. Define",
+      "id": "admissibility-and-normalization",
+      "lean_fragment": "    (∀ x ∈ Set.Icc (0 : ℝ) 1,\n      0 ≤ t₁ x ∧ 0 ≤ t₂ x ∧ 0 ≤ q₁ x ∧ 0 ≤ q₂ x ∧ 0 ≤ q₃ x ∧ 0 ≤ q₄ x) →\n      atMostOneLocalExtremum f₁ ∧ atMostOneLocalExtremum f₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $t_1(x),t_2(x),q_1(x),q_2(x),q_3(x),q_4(x)$ are all nonnegative for every $x\\in[0,1]$. The two weights $t_i(x)$ sum to one, and the four weights $q_i(x)$ also sum to one. Use Shannon entropy in bits, $h_n(a_1,\\ldots,a_n)=-\\sum_{i=1}^{n}a_i\\log_2 a_i$ for $n=2,4$, with $0\\log_2 0=0$. Define",
+      "id": "entropy-in-bits",
+      "lean_fragment": "  let entropyTerm (t : ℝ) : ℝ := Real.negMulLog t / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)),\\\\\nf_1(x)&=f_2(x)-h_2(t_1(x),t_2(x)).\n\\end{aligned}\n$$",
+      "id": "two-entropy-functions",
+      "lean_fragment": "    let f₂ (x : ℝ) : ℝ :=\n      entropyTerm (q₁ x) + entropyTerm (q₂ x) +\n        entropyTerm (q₃ x) + entropyTerm (q₄ x)\n    let f₁ (x : ℝ) : ℝ := f₂ x - (entropyTerm (t₁ x) + entropyTerm (t₂ x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point $x\\in(0,1)$ is a local minimum of $f$ if some $\\delta>0$ satisfies $f(x)\\le f(y)$ for every $y\\in(0,1)$ with $|y-x|<\\delta$. For a local maximum, reverse the inequality to $f(y)\\le f(x)$. This uses the non-strict meaning of local extremum.",
+      "id": "local-extremum-definition",
+      "lean_fragment": "  let isLocalExtremum (f : ℝ → ℝ) (x : ℝ) : Prop :=\n    ∃ radius : ℝ, 0 < radius ∧\n      ((∀ y ∈ Set.Ioo (0 : ℝ) 1, |y - x| < radius → f x ≤ f y) ∨\n       (∀ y ∈ Set.Ioo (0 : ℝ) 1, |y - x| < radius → f y ≤ f x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute Yurischev’s conjecture. For every choice of the five real parameters satisfying the assumptions, the conditional entropy $f_1$ and the entropy after measurement $f_2$ each have at most one local extremum in $(0,1)$. This is a single bound on the number of points that are local minima or local maxima, applied separately to each function.",
+      "id": "count-and-direction",
+      "lean_fragment": "      atMostOneLocalExtremum f₁ ∧ atMostOneLocalExtremum f₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bfa6bf0ef3d08f545543e7826c23a067e78ebfd8",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the appendix conjecture as a bound of one interior local extremum for each entropy. It defines local extrema by non-strict neighbourhood comparisons and includes every real parameter tuple whose six Shannon weights are nonnegative throughout the closed measurement interval.",
+      "credit": "M. A. Yurischev posed the conjecture in the appendix. The Trureturing research dossier records a constant conditional entropy counterexample under the non-strict convention. Its cited Lean theorem settles the separate weak unimodality question for conditional entropy.",
+      "motivation": "Varying the measurement setting changes the conditional entropy and the entropy after measurement. A bound on their interior local extrema constrains the possible shapes of the functions that enter quantum discord and one-way quantum deficit, respectively.",
+      "statement": "Prove or refute Yurischev’s conjecture. For every choice of the five real parameters satisfying the assumptions, the conditional entropy $f_1$ and the entropy after measurement $f_2$ each have at most one local extremum in $(0,1)$. This is a single bound on the number of points that are local minima or local maxima, applied separately to each function.\n\nA point $x\\in(0,1)$ is a local minimum of $f$ if some $\\delta>0$ satisfies $f(x)\\le f(y)$ for every $y\\in(0,1)$ with $|y-x|<\\delta$. For a local maximum, reverse the inequality to $f(y)\\le f(x)$. This uses the non-strict meaning of local extremum.",
+      "title": "The local-extremum conjecture for two-qubit X-state entropies"
+    },
+    "zh": {
+      "contribution": "形式化保留附录对两种熵分别提出的内部局部极值个数上界。局部极值采用非严格的邻域比较，参数范围是闭测量区间上六个香农权重逐点非负的所有五元实参数组。",
+      "credit": "M. A. Yurischev 在附录提出该猜想。Trureturing 研究档案记录了非严格约定下的条件熵常值反例。档案所引的 Lean 定理解决条件熵的弱单峰问题。",
+      "motivation": "改变测量设置会改变条件熵和测量后熵。两种熵分别出现在量子失协与单向量子亏损的表达式中，内部极值点的个数上界可以约束它们随设置变化的曲线形状。",
+      "statement": "证明或否证 Yurischev 的猜想。对满足下列假设的任意一组五个实参数，条件熵 $f_1$ 和测量后熵 $f_2$ 各自在 $(0,1)$ 内至多有一个局部极值点。对每个函数分别计数，局部极小点和局部极大点合计。\n\n点 $x\\in(0,1)$ 是 $f$ 的局部极小点，指存在 $\\delta>0$，使得每个满足 $|y-x|<\\delta$ 的 $y\\in(0,1)$ 都有 $f(x)\\le f(y)$。局部极大点则要求 $f(y)\\le f(x)$。这里采用非严格的局部极值定义。",
+      "title": "双量子比特 X 态熵的局部极值个数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014741-6978-TwoQubitXStateEntropyLocalExtremumConjecture",
+  "review_scope": {
+    "boundary_cases": "Zero Shannon weights are allowed and contribute zero. Radicands can vanish, and the closed interval condition includes both endpoints. The counting condition excludes both endpoints and retains flat regions under the non-strict convention.",
+    "correspondence": {
+      "conclusion": "For each function separately, two interior points that are local extrema must coincide. Local minima and maxima contribute to the same count for that function.",
+      "correspondence": "The target uses closed-interval membership for weight admissibility and open-interval membership for extremum counting. Its final conjunction preserves both functions of the appendix.",
+      "definitions": "The first two appendix equations fix the two binary weights, the four quaternary weights and both entropy functions. The draft writes these weights individually and defines a local extremum by non-strict comparisons on a real neighbourhood.",
+      "hypotheses": "The five parameters are real. All six Shannon weights must be nonnegative at every point of the closed unit interval. Their normalization follows directly from the displayed weights.",
+      "reviewer": "site-review-rZ5RlUniBgFUjsCHr3wHp3w3-AcsfvYETnMufejlfXA",
+      "scope": "The source is the third arXiv version of Yurischev’s paper, pages twenty-one and twenty-two. The appendix leaves strictness implicit. The draft explicitly chooses non-strict local extrema across the full admissible appendix domain.",
+      "source_statement": "The unnumbered conjecture after Figure Fifteen asks for at most one interior local extremum of each entropy for every real parameter tuple admissible for the Shannon expressions."
+    },
+    "dependencies": "The file imports Mathlib for the real square root, real logarithm, negative product with the logarithm, real absolute value and interval membership. The entropy and counting definitions are local to the proposition.",
+    "domains": "The parameters, interval variable, weights, entropy values and neighbourhood radii are real. Admissibility includes both endpoints and the local comparisons range over points in the open unit interval.",
+    "nonvacuity": "The zero parameter tuple gives binary weights equal to one half and quaternary weights equal to one quarter everywhere, so the hypothesis is attained. Under the recorded non-strict interpretation, that tuple gives the dossier’s constant-entropy obstruction.",
+    "preparer": "site-publication-bfa6bf0ef3d08f545543e7826c23a067e78ebfd8",
+    "reviewer": "site-review-rZ5RlUniBgFUjsCHr3wHp3w3-AcsfvYETnMufejlfXA",
+    "source_sha256": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154",
+    "target_digest": "238cea85eb676c2c282b138be8c94f658d62532d9598b488a28017832a35c266"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. A. Yurischev"
+    ],
+    "locator": "In the appendix of the third arXiv version, the unnumbered conjecture after Figure 15 on PDF page 22 and the first two numbered equations on PDF page 21. 第三版 arXiv 预印本的附录中，PDF 第 22 页图 15 后的无编号猜想，以及第 21 页前两个编号公式。",
+    "path": "README.md",
+    "prior_credit": "M. A. Yurischev posed the conjecture. The Trureturing dossier records the constant conditional entropy counterexample under the non-strict local-extremum convention. 猜想由 M. A. Yurischev 提出。Trureturing 档案记载了非严格局部极值约定下的条件熵常值反例。",
+    "revision": "bfa6bf0ef3d08f545543e7826c23a067e78ebfd8",
+    "sha256": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154"
+  },
+  "source_digest": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154",
+  "sources": {
+    "README.md": {
+      "sha256": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let entropyTerm (t : ℝ) : ℝ := Real.negMulLog t / Real.log 2\n  let isLocalExtremum (f : ℝ → ℝ) (x : ℝ) : Prop :=\n    ∃ radius : ℝ, 0 < radius ∧\n      ((∀ y ∈ Set.Ioo (0 : ℝ) 1, |y - x| < radius → f x ≤ f y) ∨\n       (∀ y ∈ Set.Ioo (0 : ℝ) 1, |y - x| < radius → f y ≤ f x))\n  let atMostOneLocalExtremum (f : ℝ → ℝ) : Prop :=\n    ∀ x ∈ Set.Ioo (0 : ℝ) 1, ∀ y ∈ Set.Ioo (0 : ℝ) 1,\n      isLocalExtremum f x → isLocalExtremum f y → x = y\n  ∀ p₁ p₂ p₃ p₄ p₅ : ℝ,\n    let w : ℝ := (|p₃ + p₄| + |p₃ - p₄|) / 4\n    let r₁ (x : ℝ) : ℝ := (p₁ + p₅ * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let r₂ (x : ℝ) : ℝ := (p₁ - p₅ * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let t₁ (x : ℝ) : ℝ := (1 + p₂ * x) / 2\n    let t₂ (x : ℝ) : ℝ := (1 - p₂ * x) / 2\n    let q₁ (x : ℝ) : ℝ := (1 + p₂ * x + Real.sqrt (r₁ x)) / 4\n    let q₂ (x : ℝ) : ℝ := (1 + p₂ * x - Real.sqrt (r₁ x)) / 4\n    let q₃ (x : ℝ) : ℝ := (1 - p₂ * x + Real.sqrt (r₂ x)) / 4\n    let q₄ (x : ℝ) : ℝ := (1 - p₂ * x - Real.sqrt (r₂ x)) / 4\n    let f₂ (x : ℝ) : ℝ :=\n      entropyTerm (q₁ x) + entropyTerm (q₂ x) +\n        entropyTerm (q₃ x) + entropyTerm (q₄ x)\n    let f₁ (x : ℝ) : ℝ := f₂ x - (entropyTerm (t₁ x) + entropyTerm (t₂ x))\n    (∀ x ∈ Set.Icc (0 : ℝ) 1,\n      0 ≤ t₁ x ∧ 0 ≤ t₂ x ∧ 0 ≤ q₁ x ∧ 0 ≤ q₂ x ∧ 0 ≤ q₃ x ∧ 0 ≤ q₄ x) →\n      atMostOneLocalExtremum f₁ ∧ atMostOneLocalExtremum f₂\n",
+    "state": "preparing",
+    "target_digest": "238cea85eb676c2c282b138be8c94f658d62532d9598b488a28017832a35c266"
+  },
+  "target_id": "proposition"
+}
