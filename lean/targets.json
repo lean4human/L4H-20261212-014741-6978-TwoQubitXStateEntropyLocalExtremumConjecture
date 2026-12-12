@@ -24,6 +24,30 @@
           "value": "内部局部极值个数的上界可以约束两种熵随测量设置变化时的曲线形状。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero Shannon weights are allowed and contribute zero. Radicands can vanish, and the closed interval condition includes both endpoints. The counting condition excludes both endpoints and retains flat regions under the non-strict convention.",
+        "correspondence": {
+          "conclusion": "For each function separately, two interior points that are local extrema must coincide. Local minima and maxima contribute to the same count for that function.",
+          "correspondence": "The target uses closed-interval membership for weight admissibility and open-interval membership for extremum counting. Its final conjunction preserves both functions of the appendix.",
+          "definitions": "The first two appendix equations fix the two binary weights, the four quaternary weights and both entropy functions. The draft writes these weights individually and defines a local extremum by non-strict comparisons on a real neighbourhood.",
+          "hypotheses": "The five parameters are real. All six Shannon weights must be nonnegative at every point of the closed unit interval. Their normalization follows directly from the displayed weights.",
+          "reviewer": "site-review-rZ5RlUniBgFUjsCHr3wHp3w3-AcsfvYETnMufejlfXA",
+          "scope": "The source is the third arXiv version of Yurischev’s paper, pages twenty-one and twenty-two. The appendix leaves strictness implicit. The draft explicitly chooses non-strict local extrema across the full admissible appendix domain.",
+          "source_statement": "The unnumbered conjecture after Figure Fifteen asks for at most one interior local extremum of each entropy for every real parameter tuple admissible for the Shannon expressions."
+        },
+        "dependencies": "The file imports Mathlib for the real square root, real logarithm, negative product with the logarithm, real absolute value and interval membership. The entropy and counting definitions are local to the proposition.",
+        "domains": "The parameters, interval variable, weights, entropy values and neighbourhood radii are real. Admissibility includes both endpoints and the local comparisons range over points in the open unit interval.",
+        "evidence": {
+          "audit_sha256": "2385cb6a0cdb81531fff9cc188ed4e6ebf645c41289aa5cb3a42ce4a87945ac3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "254f0b0f789ad70f8ac258a0517c58a63b788ce0e35b9bcd4f142a52d90a4fc7"
+        },
+        "nonvacuity": "The zero parameter tuple gives binary weights equal to one half and quaternary weights equal to one quarter everywhere, so the hypothesis is attained. Under the recorded non-strict interpretation, that tuple gives the dossier’s constant-entropy obstruction.",
+        "preparer": "site-publication-bfa6bf0ef3d08f545543e7826c23a067e78ebfd8",
+        "reviewer": "site-review-rZ5RlUniBgFUjsCHr3wHp3w3-AcsfvYETnMufejlfXA",
+        "source_sha256": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154",
+        "target_digest": "238cea85eb676c2c282b138be8c94f658d62532d9598b488a28017832a35c266"
+      },
       "source": {
         "authors": [
           "M. A. Yurischev"
@@ -34,7 +58,7 @@
         "revision": "bfa6bf0ef3d08f545543e7826c23a067e78ebfd8",
         "sha256": "de116489aefc8e640061bfd0bd23d82ac7a23c420b2ac681079fe62ebbf0e154"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "238cea85eb676c2c282b138be8c94f658d62532d9598b488a28017832a35c266"
     }
   }
